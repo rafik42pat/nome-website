@@ -21,13 +21,19 @@ window.NOME_CONFIG = {
   rrp: 299,
   currency: 'AED',
 
-  /* THE THREE GIFTS (one box, told apart by the clear lid sticker)
-     status: short note shown on the gift, e.g. 'Coming 2027'. Empty = no note. */
+  /* THE THREE SETS: one source for names, launch status and availability on every page.
+     launch: 'available' = orders open (only after operations confirms delivery)
+             'soon'      = preview + WhatsApp enquiries, "Launching soon"
+             'coming'    = preview only; every action goes to the launch sign-up for this set */
   gifts: {
-    him:  { name: 'For Him',       sticker: 'FOR HIM',       status: '' },
-    her:  { name: 'For Her',       sticker: 'FOR HER',       status: 'Coming 2027' },
-    both: { name: 'For Him & Her', sticker: 'FOR HIM & HER', status: 'Coming 2027' }
+    him:  { name: 'For Him',       set: 'Day & Night for Him', sticker: 'FOR HIM',       launch: 'soon',   status: 'Launching soon', ar: 'مجموعة النهار والمساء للرجال' },
+    her:  { name: 'For Her',       set: 'Day & Night for Her', sticker: 'FOR HER',       launch: 'coming', status: 'Coming 2027',   ar: 'مجموعة النهار والمساء للنساء' },
+    both: { name: 'For Him & Her', set: 'Night for Two',       sticker: 'FOR HIM & HER', launch: 'coming', status: 'Coming 2027',   ar: 'ليلة لشخصين' }
   },
+
+  /* DELIVERY (pre-launch: no promises). Fill in only once operations confirms coverage, cut-offs and timing. */
+  deliveryPrelaunch: 'We’ll confirm your delivery date on WhatsApp before you order.',
+  deliveryConfirmed: '',            // e.g. 'Next-day delivery for standard gifts, up to two days for personalised, across the UAE.'
 
   /* DELIVERY LINE — leave empty until the partner's service is confirmed
      e.g. 'Personalised gifting available with 48-hour delivery in eligible areas.' */

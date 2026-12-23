@@ -22,12 +22,15 @@
   /* mobile menu */
   const hdr = document.querySelector('header'), mb = document.querySelector('.menu-btn');
   if (hdr && mb) {
-    const setMenu = open => { hdr.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+    const setMenu = open => { hdr.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); const pa = mb.querySelector('path'); if (pa) pa.setAttribute('d', open ? 'M5 3l18 18M23 3 5 21' : 'M2 8h24M2 16h24'); };
     mb.addEventListener('click', () => setMenu(!hdr.classList.contains('open')));
     hdr.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
     document.addEventListener('click', e => { if (!hdr.contains(e.target)) setMenu(false); });
   }
+  /* mark the current page in the menu */
+  const here = location.pathname.split('/').pop().replace(/\.html$/, '') || '';
+  document.querySelectorAll('.links a').forEach(a => { const t = (a.getAttribute('href') || '').split(/[?#]/)[0].replace(/\.html$/, ''); if (t && t === here) a.setAttribute('aria-current', 'page'); });
   window.nomeTrack = function (name, params) {
     try { if (window.gtag) gtag('event', name, params || {}); if (window.fbq) fbq('trackCustom', name, params || {}); } catch (e) {}
   };
@@ -56,16 +59,31 @@
       }
       a.href = url; a.target = '_blank'; a.rel = 'noopener';
     } else {
-      a.textContent = kind === 'gift' ? 'Enquire about this gift' : 'Enquire on WhatsApp';
       const g = kind === 'gift' ? giftDetails() : null;
-      const intro = g ? `Hi NOMĒ, I'm interested in this gift (${C.currency} ${C.rrp}).` : "Hi NOMĒ, I'd like to know more about NOMĒ.";
-      const t = g ? (g.presentation === 'standard'
-                  ? `${intro}\nGift: ${g.giftName || 'For Him'}\nPresentation: Standard (NOMĒ Signature band)\nBand: NOMĒ Signature`
-                  : `${intro}\nGift: ${g.giftName || 'For Him'}\nPresentation: Personalised\nBand: ${g.designName}${g.header ? '\nHeader: ' + g.header : ''}\nName: ${g.name || '-'}\nMessage: ${g.message || '-'}\nFrom: ${g.sign || '-'}\nCard: ${g.card || '-'}`)
-                  : intro;
+      if (g && g.launch === 'coming') {             // set not on sale yet: never imply it can be bought
+        a.textContent = 'Notify me at launch'; a.href = './?collection=' + g.gift + '#updates'; a.removeAttribute('target'); a.dataset.notify = g.gift;
+        return;
+      }
+      delete a.dataset.notify;
+      a.textContent = kind === 'gift' ? 'Enquire on WhatsApp' : 'Enquire on WhatsApp';
+      const t = g ? giftMessage(g) : "Hi NOMĒ, I'd like to know more about NOMĒ.";
       a.href = wa(t); a.target = '_blank'; a.rel = 'noopener';
     }
   }
+  /* the WhatsApp draft: exactly what the customer entered, nothing invented, empty lines left out */
+  function giftMessage(g) {
+    const L = [`Hi NOMĒ, I'd like to enquire about this gift.`, `Set: ${g.setName}`, `Price: ${C.currency} ${C.rrp}`];
+    if (g.presentation === 'standard') { L.push('Presentation: Standard', 'Band: NOMĒ Signature'); return L.join('\n'); }
+    L.push('Presentation: Personalised', `Band: ${g.designName}`);
+    if (g.header) L.push(`Header: ${g.header}`);
+    if (g.name) L.push(`Name: ${g.name}`);
+    if (g.message) L.push(`Band line: ${g.message}`);
+    if (g.card || g.sign) L.push(`Card language: ${g.cardLang === 'ar' ? 'Arabic' : 'English'}`);
+    if (g.sign) L.push(`Sign-off: ${g.sign}`);
+    if (g.card) L.push(`Card: ${g.card}`);
+    return L.join('\n');
+  }
+  window.nomeGiftMessage = giftMessage;
   window.nomeRefreshCTAs = () => $$('[data-cta]').forEach(setCTA);
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-cta]'); if (!a) return;
@@ -83,7 +101,19 @@
   });
   $$('[data-partner-name]').forEach(el => el.textContent = partnerLive ? C.partner.name : 'our gifting partner');
   $$('[data-partner-logo]').forEach(el => { if (partnerLive && C.partner.logo) { el.src = C.partner.logo; el.alt = C.partner.name; el.hidden = false; } });
-  $$('[data-delivery]').forEach(el => { if (C.deliveryNote) { el.textContent = C.deliveryNote; el.hidden = false; } });
+  $$('[data-delivery]').forEach(el => { el.textContent = C.deliveryConfirmed || C.deliveryPrelaunch || ''; el.hidden = !el.textContent; });
+  /* launch status per set, from config */
+  $$('[data-set-status]').forEach(el => { const g = (C.gifts || {})[el.dataset.setStatus] || {}; el.textContent = g.status || ''; el.hidden = !g.status; });
+  $$('[data-set-only]').forEach(el => { const g = (C.gifts || {})[el.dataset.setOnly.split(':')[0]] || {}; el.hidden = el.dataset.setOnly.split(':')[1] !== (g.launch === 'coming' ? 'coming' : 'open'); });
+  /* "Notify me at launch" links: land on the sign-up with that set chosen */
+  function chooseCollection(k) { const s = document.querySelector('form[data-enquiry="updates"] [name="collection"]'); if (s && k) s.value = k; }
+  try { const q = new URLSearchParams(location.search).get('collection'); if (q) chooseCollection(q); } catch (e) {}
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-notify]'); if (!a) return;
+    nomeTrack('notify_click', { collection: a.dataset.notify });
+    const f = document.getElementById('updates');
+    if (f) { e.preventDefault(); chooseCollection(a.dataset.notify); f.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => { const i = f.querySelector('input[type=email]'); i && i.focus({ preventScroll: true }); }, 500); }
+  });
   $$('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa || 'Hi NOMĒ'); a.target = '_blank'; a.rel = 'noopener'; });
   $$('[data-email]').forEach(a => { a.href = 'mailto:' + C.email; if (!a.textContent.trim()) a.textContent = C.email; });
   $$('[data-instagram]').forEach(a => { if (C.instagram) { a.href = 'https://instagram.com/' + C.instagram; a.hidden = false; } else a.hidden = true; });

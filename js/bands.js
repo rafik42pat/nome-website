@@ -311,10 +311,14 @@
     black: { bg: '#121215', ink: '#F2F2F4', soft: '#D3D5DA', frame: '#6E6E76' }
   };
   const isArabic = t => /[؀-ۿ]/.test(t || '');
+  let CARD_LANG = '', CARD_MSG = '';   // set per card by cardSVG: 'en', 'ar' or '' (follow the name's script)
   function greeting(name) {
     const n = String(name || '').trim().replace(/^for\s+/i, '');
     if (!n) return '';
-    return isArabic(n) ? n + '،' : 'Dear ' + n + ',';
+    const m = String(CARD_MSG || '').trim().toLowerCase();   // the message already greets them: no second "Dear"
+    if (/^(dear|my dear|dearest|to)\b/.test(m) || /^(عزيز|عزيزتي|عزيزي|الى|إلى)/.test(m) || (n && m.startsWith(n.toLowerCase()))) return '';
+    const ar = CARD_LANG ? CARD_LANG === 'ar' : isArabic(n);
+    return ar ? n + '،' : 'Dear ' + n + ',';
   }
   function signLines(sign) {
     const t = String(sign || '').trim(); if (!t) return [];
@@ -372,11 +376,13 @@
     s += path(`M${f2(cx - 2.4)} ${B + 23.2}L${f2(cx)} ${B + 21.8}L${f2(cx + 2.4)} ${B + 23.2}L${f2(cx)} ${B + 24.6}Z`, gold) + path(rect(cx - 12, B + 23.05, 8.6, .3) + rect(cx + 3.4, B + 23.05, 8.6, .3), gold);
     return s + cardText(name, message, sign, ink, gold, B + 29, B + CH - 11, 108);
   }
-  function cardSVG(name, message, mode, theme, sign) {
+  function cardSVG(name, message, mode, theme, sign, lang) {
+    CARD_LANG = lang || ''; CARD_MSG = message || '';
     const vb = mode === 'full' ? `0 0 ${CWB} ${CHB}` : `${BLEED} ${BLEED} ${CW} ${CH}`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${cardInner(name, message, theme, sign)}</svg>`;
   }
-  function cardSheetSVG(name, message, label, fontStyle, theme, sign) {
+  function cardSheetSVG(name, message, label, fontStyle, theme, sign, lang) {
+    CARD_LANG = lang || ''; CARD_MSG = message || '';
     const t0x = SLUG + BLEED, t0y = SLUG + BLEED, t1x = t0x + CW, t1y = t0y + CH;
     let m = '';
     const ln = (a, b, c, d2) => `<line x1="${f2(a)}" y1="${f2(b)}" x2="${f2(c)}" y2="${f2(d2)}" stroke="#000" stroke-width=".2"/>`;
@@ -435,7 +441,7 @@
         pdf.addImage(canvas.toDataURL('image/jpeg', .94), 'JPEG', 0, 0, SW, SH, undefined, 'FAST');
         if (opts.onProgress) opts.onProgress(page);
         if (o.card) {
-          holder.innerHTML = cardSheetSVG(o.cardName || '', o.card, (o.label || '') + ' · message card', css, ((o.cardTheme || opts.cardTheme) === 'match' ? 'match:' + o.design : (o.cardTheme || opts.cardTheme)), o.cardSign || '');
+          holder.innerHTML = cardSheetSVG(o.cardName || '', o.card, (o.label || '') + ' · message card', css, ((o.cardTheme || opts.cardTheme) === 'match' ? 'match:' + o.design : (o.cardTheme || opts.cardTheme)), o.cardSign || '', o.cardLang || '');
           const ce = holder.firstElementChild; fit(ce);
           const cc = await sheetToCanvas(ce, Math.min(dpi, 400), CSW, CSH);
           pdf.addPage([CSW, CSH], 'landscape');
