@@ -541,3 +541,15 @@ dialog.big .cardpv{max-width:560px}
 .stage .message{text-wrap:balance}
 .hp,.skip:not(:focus){position:absolute!important;left:auto!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{left:12px;clip-path:none;width:auto;height:auto}
+/* new photography (portrait set boxes, square bottles) */
+.set-main{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+.set-main img{aspect-ratio:2/3;height:100%;object-fit:cover}
+.set-small{grid-template-columns:36% minmax(0,1fr)}
+.set-small img{aspect-ratio:2/3;object-fit:cover;filter:none}
+.duo{width:100%;height:auto;margin:0 0 clamp(24px,3vw,48px)}
+.setgal{grid-template-columns:4fr 3fr;grid-template-rows:1fr 1fr}
+.setgal img{aspect-ratio:auto}
+#story .split img{max-height:720px;object-fit:cover}
+@media (max-width:1080px){.set-small{grid-template-columns:40% minmax(0,1fr)}.set-small img{aspect-ratio:2/3}}
+@media (max-width:700px){.set-main{grid-template-columns:minmax(0,1fr)}.set-main img{aspect-ratio:4/5;object-position:center 30%}}
+@media (max-width:840px){.film img{height:auto}}
