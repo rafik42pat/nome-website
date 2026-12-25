@@ -206,8 +206,8 @@ dialog.zoom{max-width:min(900px,96vw);text-align:end}dialog.zoom img{display:blo
  .pers[data-step="1"] .pers-left>[data-s="2"],.pers[data-step="2"] .pers-left>[data-s="1"],.pers[data-step="3"] .pers-left{display:none!important}
  .pers:not([data-step="3"]) .pers-right{display:none!important}
  .pers[data-step="3"] .pers-right{display:flex!important}
- .pers .stepnav{order:2;position:sticky;bottom:0;z-index:5;display:flex;gap:8px;width:calc(100% + 40px);margin-inline:-20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:rgba(247,244,239,.97);border-top:1px solid #E0D8CA}
- .pers .stepnav .btn{flex:1 1 0;min-height:50px;padding:0 8px;font-size:15px}
+ .pers .stepnav{order:2;position:sticky;bottom:0;z-index:5;display:flex;gap:8px;width:calc(100% + 40px);margin-inline:-20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#F7F4EF;border-top:1px solid #E0D8CA}
+ .pers .stepnav .btn{flex:1 1 auto;min-height:50px;padding:0 8px;font-size:14px;white-space:nowrap;letter-spacing:0}
  .pers .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pres{grid-template-columns:1fr 1fr}
  .chips button{flex:0 0 auto}
