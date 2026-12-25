@@ -80,7 +80,7 @@ textarea{padding:10px 12px;min-height:110px}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="js/bands.js?v=c1c06fb7"></script>
+<script src="js/bands.js?v=3"></script>
 <script>
 const B = NOME_BANDS, $ = id => document.getElementById(id);
 document.getElementById('fontfaces').textContent = B.fontCSS('fonts/');
@@ -125,14 +125,18 @@ function findDesign(name) {
 }
 function addFromPaste() {
   const t = $('paste').value;
-  const get = k => { const m = t.match(new RegExp('^\\s*' + k + '\\s*:\\s*(.*)$', 'mi')); return m ? m[1].trim() : ''; };
+  // reads the website's "Key – value" lines, and the older "Key: value" ones
+  const get = k => { const m = t.match(new RegExp('^[ \\t]*(?:' + k + ')[ \\t]*[:–][ \\t]*(.*)$', 'mi')); return m ? m[1].trim() : ''; };
   const d = findDesign(get('Band'));
-  if (!d) { $('pasteMsg').textContent = 'Could not find "Band:" in the message.'; return; }
+  if (!d) { $('pasteMsg').textContent = 'Could not find "Band" in the message.'; return; }
   const clean = v => (v === '-' ? '' : v);
-  const cm = t.match(/^\s*Card\s*:\s*([\s\S]*)$/mi), card = cm ? clean(cm[1].trim()).slice(0, 300) : '';
-  const gm = (get('Set') || get('Gift') || '').toLowerCase(), gift = gm.includes('&') || gm.includes(' and ') || gm.includes('two') ? 'For Him & Her' : gm.includes('her') ? 'For Her' : 'For Him';
-  const cl = (get('Card language') || '').toLowerCase(), cardLang = cl.startsWith('ar') ? 'ar' : cl.startsWith('en') ? 'en' : '';
-  orders.push({ no: nextNo(), status: 'Received', gift, design: d.id, line1: clean(get('Name')), line2: clean(get('Band line') || get('Message')), header: B.headerFor(get('Header')), sign: clean(get('Sign-off') || get('From')).slice(0, 40), card, cardLang, qty: 1, ref: '' });
+  const newStyle = /^[ \t]*(Collection|Presentation)[ \t]*–/mi.test(t);
+  // the card message may run over several lines
+  const cm = t.match(newStyle ? /^[ \t]*Message[ \t]*–[ \t]*([\s\S]*?)(?=\n[ \t]*(?:Signature[ \t]*–|Required by[ \t]*–|Please confirm|يرجى تأكيد)|(?![\s\S]))/mi : /^[ \t]*Card[ \t]*:[ \t]*([\s\S]*)$/mi);
+  const card = cm ? clean(cm[1].trim()).slice(0, 300) : '';
+  const gm = get('Collection|Set|Gift').toLowerCase(), gift = gm.includes('two') || gm.includes('him & her') ? 'For Him & Her' : /for her\b/.test(gm) ? 'For Her' : 'For Him';
+  const cl = get('Card language').toLowerCase(), cardLang = cl.startsWith('ar') ? 'ar' : cl.startsWith('en') ? 'en' : '';
+  orders.push({ no: nextNo(), status: 'Received', gift, design: d.id, line1: clean(get('Recipient|Name')), line2: clean(get('Band line') || (newStyle ? '' : get('Message'))), header: B.headerFor(get('Band header|Header')), sign: clean(get('Signature|Sign-off|From')).slice(0, 40), card, cardLang, qty: 1, ref: '' });
   save(); render(); $('paste').value = ''; $('pasteMsg').textContent = 'Added: ' + d.name;
   return orders.length - 1;
 }

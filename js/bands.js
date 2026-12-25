@@ -338,7 +338,7 @@
     const md = String(theme || '').startsWith('match:') ? BY_ID[String(theme).slice(6)] : null;
     if (md) return matchedCard(md, name, message, sign);
     const T = CARD_THEMES[theme] || CARD_THEMES.white;
-    const it = (y, txt, size, fill, max) => `<text x="${cx}" y="${f2(y)}"${max ? ` data-max="${max}"` : ''} text-anchor="middle" font-family="'NSD', 'ARQ', serif" font-style="italic" font-weight="400" font-size="${f2(size)}" fill="${fill}" dir="auto">${esc(txt)}</text>`;
+    const it = (y, txt, size, fill, max, dir) => `<text x="${cx}" y="${f2(y)}"${max ? ` data-max="${max}"` : ''} text-anchor="middle" font-family="'NSD', 'ARQ', serif" font-style="italic" font-weight="400" font-size="${f2(size)}" fill="${fill}" dir="auto">${esc(txt)}</text>`;
     let s = `<rect width="${CWB}" height="${CHB}" fill="${T.bg}"/>`;
     s += `<rect x="${B + 5}" y="${B + 5}" width="${CW - 10}" height="${CH - 10}" fill="none" stroke="${T.frame}" stroke-width=".3"/>`;
     // waves, bottom right
@@ -350,7 +350,7 @@
   }
   function cardText(name, message, sign, ink, rule, areaTop, areaBot, wrapW) {
     const cx = CWB / 2;
-    const it = (y, txt, size, fill, max) => `<text x="${cx}" y="${f2(y)}"${max ? ` data-max="${max}"` : ''} text-anchor="middle" font-family="'NSD', 'ARQ', serif" font-style="italic" font-weight="400" font-size="${f2(size)}" fill="${fill}" direction="${isArabic(txt) ? 'rtl' : 'ltr'}" unicode-bidi="embed">${esc(txt)}</text>`;
+    const it = (y, txt, size, fill, max, dir) => `<text x="${cx}" y="${f2(y)}"${max ? ` data-max="${max}"` : ''} text-anchor="middle" font-family="'NSD', 'ARQ', serif" font-style="italic" font-weight="400" font-size="${f2(size)}" fill="${fill}" direction="${dir || (isArabic(txt) ? 'rtl' : 'ltr')}" unicode-bidi="embed">${esc(txt)}</text>`;
     const g = greeting(name), sl = signLines(sign);
     let s = '', size = 6.6, lines, total;
     const measureBlock = () => { lines = wrap(message, size, wrapW); const lh = size * 1.32; total = (g ? 7 + 6 : 0) + lines.length * lh + (sl.length ? 4 + 6.5 + sl.length * 7.4 : 0); };
@@ -358,7 +358,7 @@
     while (size > 3.4 && total > areaBot - areaTop) { size -= .2; measureBlock(); }
     const lh = size * 1.32;
     let y = areaTop + Math.max(0, (areaBot - areaTop - total) / 2);
-    if (g) { s += it(y + 7 * .8, g, 7, ink, wrapW + 10); y += 7 + 6; }
+    if (g) { s += it(y + 7 * .8, g, 7, ink, wrapW + 10, g.startsWith('Dear ') ? 'ltr' : 'rtl'); y += 7 + 6; }
     lines.forEach((l, i) => { s += it(y + size * .8 + i * lh, l, size, ink); });
     y += lines.length * lh;
     if (sl.length) {

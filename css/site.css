@@ -3,7 +3,7 @@
   --bg:#0C0C0D; --bg2:#141416; --card:#18181A; --line:#2A2A2D; --field:#3A3A3E;
   --text:#FAFAF8; --soft:#DAD6CF; --body:#C4C0B8; --muted:#A39E95; --metal:#C6AD83;
   --serif:'Cormorant Garamond','NSD',Georgia,serif; --sans:'DM Sans','OS',system-ui,sans-serif;
-  --ar-serif:'Noto Naskh Arabic',serif; --ar-sans:'Noto Sans Arabic','Noto Naskh Arabic',sans-serif;
+  --ar-serif:'Cormorant Garamond','Noto Naskh Arabic',serif; --ar-sans:'DM Sans','Noto Sans Arabic','Noto Naskh Arabic',sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
