@@ -24,6 +24,7 @@ window.NOME_AR_KEYS = {
     'sticky.cta': 'خصّص هديتك · ٢٩٩ د.إ.'
   };
 window.NOME_AR = {
+ "Delivery details will be available at launch. Register to be notified when this collection becomes available.": "ستتوفر تفاصيل التوصيل عند الإطلاق. سجّل لنُبلغك عند توفر هذه المجموعة.",
  "Preview your gift and receive a notification when this collection launches.": "عاين هديتك واحصل على إشعار عند إطلاق هذه المجموعة.",
  "Enlarge card": "تكبير البطاقة",
  "Enlarge the message card": "تكبير بطاقة الرسالة",

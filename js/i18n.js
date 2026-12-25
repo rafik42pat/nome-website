@@ -11,7 +11,7 @@
   const html = document.documentElement, norm = window.nomeNorm = s => s.replace(/\s+/g, ' ').replace(/'/g, '’').trim();
   html.lang = lang; html.dir = lang === 'ar' ? 'rtl' : 'ltr';
   window.T = s => (lang === 'ar' && window.NOME_AR && NOME_AR[norm(String(s))]) || s;
-  if (lang === 'ar') document.write('<script src="js/ar.js?v=2"><\/script><style id="arHold">body{visibility:hidden}</style>');
+  if (lang === 'ar') document.write('<script src="js/ar.js?v=3"><\/script><style id="arHold">body{visibility:hidden}</style>');
 
   /* translate the words of a page, leaving links, prices and names in place */
   window.nomeTranslate = function (root) {
