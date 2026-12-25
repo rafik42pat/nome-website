@@ -80,7 +80,8 @@ textarea{padding:10px 12px;min-height:110px}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="js/bands.js?v=3"></script>
+<script src="js/ar.js?v=2"></script>
+<script src="js/bands.js?v=5"></script>
 <script>
 const B = NOME_BANDS, $ = id => document.getElementById(id);
 document.getElementById('fontfaces').textContent = B.fontCSS('fonts/');
@@ -123,8 +124,19 @@ function findDesign(name) {
   return B.DESIGNS.find(d => d.name.toLowerCase().replace(/[’']/g, '') === n) ||
          B.DESIGNS.find(d => n && d.name.toLowerCase().replace(/[’']/g, '').startsWith(n.slice(0, 5)));
 }
+/* an Arabic website message: put our own labels and option names back into English; the customer's words are left alone */
+function englishLabels(text) {
+  const AR = window.NOME_AR || {}, en = ['Collection', 'Price', 'Presentation', 'Occasion', 'Band header', 'Band line', 'Band', 'Recipient', 'Card language', 'Message', 'Signature', 'Required by'];
+  const names = ['Day & Night for Him', 'Day & Night for Her', 'Night for Two', 'Arabic', 'English', ...B.DESIGNS.map(d => d.name)];
+  return text.split('\n').map(line => {
+    const k = en.find(x => AR[x] && line.trim().startsWith(AR[x] + ' –')); if (!k) return line;
+    let v = line.slice(line.indexOf('–') + 1).trim();
+    if (k === 'Collection' || k === 'Band' || k === 'Card language') v = names.find(n => AR[n] === v) || v;
+    return k + ' – ' + v;
+  }).join('\n');
+}
 function addFromPaste() {
-  const t = $('paste').value;
+  const t = englishLabels($('paste').value);
   // reads the website's "Key – value" lines, and the older "Key: value" ones
   const get = k => { const m = t.match(new RegExp('^[ \\t]*(?:' + k + ')[ \\t]*[:–][ \\t]*(.*)$', 'mi')); return m ? m[1].trim() : ''; };
   const d = findDesign(get('Band'));

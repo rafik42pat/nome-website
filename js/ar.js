@@ -24,6 +24,10 @@ window.NOME_AR_KEYS = {
     'sticky.cta': 'خصّص هديتك · ٢٩٩ د.إ.'
   };
 window.NOME_AR = {
+ "Preview your gift and receive a notification when this collection launches.": "عاين هديتك واحصل على إشعار عند إطلاق هذه المجموعة.",
+ "Enlarge card": "تكبير البطاقة",
+ "Enlarge the message card": "تكبير بطاقة الرسالة",
+ "Price": "السعر",
  "NOMĒ Parfum · Day & Night for Him · Personalised fragrance gift, AED 299": "نومي للعطور · مجموعة النهار والمساء للرجال · هدية عطرية مخصّصة بسعر ٢٩٩ د.إ.",
  "Skip to content": "انتقل إلى المحتوى",
  "Complimentary personalisation with every set": "تخصيص مجاني مع كل مجموعة",
@@ -404,7 +408,7 @@ window.NOME_AR = {
  "Made to be given.": "صُنع ليُهدى.",
  "Crafted in the UAE.": "صُنع في الإمارات.",
  "We believe the most memorable gifts are the ones that could only have been chosen for you.": "نؤمن بأن أجمل الهدايا هي تلك التي لا يمكن أن تكون قد اختيرت إلا لك.",
- "That’s why every NOMĒ gift begins with a name.": "لذلك تبدأ كل هدية من نومي باسم.",
+ "That’s why a NOMĒ gift can begin with their name.": "لذلك يمكن أن تبدأ هدية نومي باسم من تحب.",
  "Before they discover the fragrances, they see their name on the box. When they open it, the first thing they reach for is your message.": "قبل أن يكتشفوا العطرين، يرون اسمهم على العلبة. وحين يفتحونها، تكون رسالتك أول ما تمتد إليه أيديهم.",
  "Inside are two distinctive fragrances, thoughtfully paired and beautifully presented.": "في الداخل عطران مميّزان، اختيرا معاً بعناية وقُدّما بأناقة.",
  "From the texture of the box to the words on the card, every detail has been considered to make giving feel effortless and receiving feel special.": "من ملمس العلبة إلى الكلمات على البطاقة، دُرست كل التفاصيل ليكون الإهداء سهلاً وتلقي الهدية مميّزاً.",

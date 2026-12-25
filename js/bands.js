@@ -352,18 +352,20 @@
     const cx = CWB / 2;
     const it = (y, txt, size, fill, max, dir) => `<text x="${cx}" y="${f2(y)}"${max ? ` data-max="${max}"` : ''} text-anchor="middle" font-family="'NSD', 'ARQ', serif" font-style="italic" font-weight="400" font-size="${f2(size)}" fill="${fill}" direction="${dir || (isArabic(txt) ? 'rtl' : 'ltr')}" unicode-bidi="embed">${esc(txt)}</text>`;
     const g = greeting(name), sl = signLines(sign);
-    let s = '', size = 6.6, lines, total;
-    const measureBlock = () => { lines = wrap(message, size, wrapW); const lh = size * 1.32; total = (g ? 7 + 6 : 0) + lines.length * lh + (sl.length ? 4 + 6.5 + sl.length * 7.4 : 0); };
+    // Arabic letterforms read much smaller than Latin at the same point size
+    const up = isArabic(message || name) ? 1.4 : 1;
+    let s = '', size = 6.6 * up, lines, total;
+    const measureBlock = () => { lines = wrap(message, size, wrapW); const lh = size * 1.32; total = (g ? 7 * up + 6 : 0) + lines.length * lh + (sl.length ? 4 + 6.5 + sl.length * 7.4 * up : 0); };
     measureBlock();
     while (size > 3.4 && total > areaBot - areaTop) { size -= .2; measureBlock(); }
     const lh = size * 1.32;
     let y = areaTop + Math.max(0, (areaBot - areaTop - total) / 2);
-    if (g) { s += it(y + 7 * .8, g, 7, ink, wrapW + 10, g.startsWith('Dear ') ? 'ltr' : 'rtl'); y += 7 + 6; }
+    if (g) { s += it(y + 7 * up * .8, g, 7 * up, ink, wrapW + 10, g.startsWith('Dear ') ? 'ltr' : 'rtl'); y += 7 * up + 6; }
     lines.forEach((l, i) => { s += it(y + size * .8 + i * lh, l, size, ink); });
     y += lines.length * lh;
     if (sl.length) {
       y += 3.5; s += `<line x1="${cx - 4.5}" y1="${f2(y)}" x2="${cx + 4.5}" y2="${f2(y)}" stroke="${rule}" stroke-width=".35"/>`; y += 6.5;
-      sl.forEach((l, i) => { s += it(y + 6.2 * .8 + i * 7.4, l, 6.2, ink, wrapW + 10); });
+      sl.forEach((l, i) => { s += it(y + 6.2 * up * .8 + i * 7.4 * up, l, 6.2 * up, ink, wrapW + 10); });
     }
     return s;
   }

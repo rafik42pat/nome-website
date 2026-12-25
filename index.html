@@ -16,13 +16,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0C0C0D">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<script src="js/i18n.js?v=3"></script>
+<script src="js/i18n.js?v=4"></script>
 <link rel="preload" as="image" href="images/hero-him-1536.webp" imagesrcset="images/hero-him-768.webp 768w, images/hero-him-1152.webp 1152w, images/hero-him-1536.webp 1536w" imagesizes="(max-width: 840px) 100vw, 61vw" fetchpriority="high">
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=2">
 <link rel="stylesheet" href="css/site.css?v=4">
-<link rel="stylesheet" href="css/boutique.css?v=3">
+<link rel="stylesheet" href="css/boutique.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"NOMĒ Day & Night for Him",
 "description":"Two 100 ml Eau de Parfum fragrances, No.1 Black Birch and No.2 Amber Leaf, in the NOMĒ presentation box, with complimentary personalisation in English or Arabic.",
@@ -91,7 +91,7 @@
 <h2 class="sec-h center">Choose their gift</h2>
 <div class="tiles t3">
 <article class="tile" id="set-him">
-<a class="pic" href="collections#him" tabindex="-1" aria-hidden="true"><img src="images/gift-him-1024.webp" srcset="images/gift-him-600.webp 600w, images/gift-him-1024.webp 1024w" sizes="(max-width: 640px) 100vw, 32vw" alt="" width="1024" height="1536" loading="lazy"></a>
+<a class="pic" href="collections#him" tabindex="-1" aria-hidden="true"><img src="images/box-him-1024.webp" srcset="images/box-him-600.webp 600w, images/box-him-1024.webp 1024w" sizes="(max-width: 640px) 100vw, 32vw" alt="" width="1024" height="1365" loading="lazy"></a>
 <h3><a href="collections#him">Day &amp; Night for Him</a></h3>
 <p class="sub">No.1 Black Birch · No.2 Amber Leaf</p>
 <p class="desc">Fresh pineapple and smoky birch for the day. Warm tobacco and vanilla for the evening.</p>
@@ -99,7 +99,7 @@
 <div class="act"><a class="btn btn-fill" href="./?gift=him#personalise" data-go-designer="him">Personalise your gift</a></div>
 </article>
 <article class="tile" id="set-her">
-<a class="pic" href="collections#her" tabindex="-1" aria-hidden="true"><img src="images/gift-her-1024.webp" srcset="images/gift-her-600.webp 600w, images/gift-her-1024.webp 1024w" sizes="(max-width: 640px) 100vw, 32vw" alt="" width="1024" height="1536" loading="lazy"></a>
+<a class="pic" href="collections#her" tabindex="-1" aria-hidden="true"><img src="images/box-her-1024.webp" srcset="images/box-her-600.webp 600w, images/box-her-1024.webp 1024w" sizes="(max-width: 640px) 100vw, 32vw" alt="" width="1024" height="1365" loading="lazy"></a>
 <h3><a href="collections#her">Day &amp; Night for Her</a></h3>
 <p class="sub">No.3 Rose Petal · No.4 Saffron Amber</p>
 <p class="desc">Rose and lychee by day. Saffron and amber by night.</p>
@@ -107,7 +107,7 @@
 <div class="act"><a class="btn btn-line" href="./?collection=her#updates" data-notify="her">Notify me at launch</a></div>
 </article>
 <article class="tile" id="set-both">
-<a class="pic" href="collections#both" tabindex="-1" aria-hidden="true"><img src="images/gift-both-1024.webp" srcset="images/gift-both-600.webp 600w, images/gift-both-1024.webp 1024w" sizes="(max-width: 640px) 100vw, 32vw" alt="" width="1024" height="1536" loading="lazy"></a>
+<a class="pic" href="collections#both" tabindex="-1" aria-hidden="true"><img src="images/box-both-1024.webp" srcset="images/box-both-600.webp 600w, images/box-both-1024.webp 1024w" sizes="(max-width: 640px) 100vw, 32vw" alt="" width="1024" height="1365" loading="lazy"></a>
 <h3><a href="collections#both">Night for Two</a></h3>
 <p class="sub">No.2 Amber Leaf · No.4 Saffron Amber</p>
 <p class="desc">Two evening fragrances to share, one for each of you.</p>
@@ -131,7 +131,7 @@
 
 <!-- 05 · unboxing: photograph now, film as soon as config.js has a video -->
 <section id="film" class="film" data-film>
-<img src="images/film-1672.webp" srcset="images/film-900.webp 900w, images/film-1672.webp 1672w" sizes="100vw" alt="A handwritten card for Ahmed lifted from beside the NOMĒ box, with both fragrances in the open drawer" width="1672" height="941" loading="lazy">
+<div class="film-frame"><img src="images/film-1672.webp" srcset="images/film-900.webp 900w, images/film-1672.webp 1672w" sizes="100vw" alt="A handwritten card for Ahmed lifted from beside the NOMĒ box, with both fragrances in the open drawer" width="1672" height="941" loading="lazy"></div>
 <p class="film-line">The experience begins before the first spray.</p>
 </section>
 
@@ -178,7 +178,7 @@
 <div class="wrap">
 <div class="sec-intro">
 <h2 class="sec-h">Design your gift</h2>
-<p class="lede">See it take shape, then send us the details on WhatsApp.</p>
+<p class="lede" id="designerLede">See it take shape, then send us the details on WhatsApp.</p>
 </div>
 <div class="pers" id="pers" data-step="1">
 <nav class="steps" aria-label="Gift designer steps">
@@ -220,11 +220,11 @@
 </div>
 </div>
 <aside class="pers-right" id="persRight" data-s="3" aria-label="Your gift">
-<div class="shotwrap"><div class="shot" id="shot" role="img" aria-label="Preview of the NOMĒ gift box with the selected band"></div>
-<button type="button" class="enl" data-view-preview><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span>Enlarge preview</span></button></div>
+<div class="shotwrap"><div class="shot" id="shot" role="img" aria-label="Preview of the NOMĒ gift box with the selected band"></div></div>
+<div class="pvbtns"><button type="button" class="enl" data-view-preview><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span>Enlarge preview</span></button><button type="button" class="enl" data-view-card><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span>Enlarge card</span></button></div>
 <p class="sample-note" id="sampleNote" hidden>Sample text is shown until you add your own.</p>
 <div class="under">
-<div class="marble"><div class="cardpv" id="cardPv" role="img" aria-label="Preview of the message card"></div></div>
+<div class="marble"><button type="button" class="cardbtn" data-view-card aria-label="Enlarge the message card"><span class="cardpv" id="cardPv"></span></button></div>
 <dl class="sum" id="summary"></dl>
 </div>
 <div class="buy">
@@ -329,9 +329,9 @@
 
 <script>nomeApplyLang()</script>
 <script src="js/config.js?v=3"></script>
-<script src="js/site.js?v=3"></script>
-<script src="js/bands.js?v=3"></script>
+<script src="js/site.js?v=4"></script>
+<script src="js/bands.js?v=5"></script>
 <script src="js/shot.js?v=1"></script>
-<script src="js/designer.js?v=3"></script>
+<script src="js/designer.js?v=4"></script>
 </body>
 </html>

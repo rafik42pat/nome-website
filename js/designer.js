@@ -42,8 +42,9 @@
   /* exactly what was entered; Standard sends no custom fields */
   window.nomeGift = () => ({
     gift: S.gift, setName: G().set, launch: G().launch, presentation: S.pres,
-    design: band(), designName: B.BY_ID[band()].name, header: std() ? '' : headerText(), cardLang: S.cardLang, by: S.by,
+    design: band(), designName: B.BY_ID[band()].name, header: std() ? '' : headerText(), cardLang: S.cardLang,
     occasion: std() || !S.occ ? '' : OCC_BY[S.occ].name,
+    by: G().launch === 'coming' ? '' : S.by,      // kept in S, so it returns with a collection that can be ordered
     ...(std() ? { name: '', message: '', card: '', sign: '' } : { name: t('name'), message: t('message'), card: t('card'), sign: t('sign') })
   });
 
@@ -116,7 +117,7 @@
     window.nomeRefreshCTAs && nomeRefreshCTAs();
   }
   const fmtDate = (iso, lang) => { try { return new Date(iso + 'T12:00:00').toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return iso; } };
-  window.nomeDate = iso => fmtDate(iso, 'en-GB');
+  window.nomeDate = iso => fmtDate(iso, siteAr ? 'ar-AE-u-nu-arab' : 'en-GB');
   function summary() {
     const o = nomeGift(), rows = [['Collection', T(o.setName)], ['Presentation', T(std() ? 'Standard' : 'Personalised')]];
     if (o.occasion) rows.push(['Occasion', T(o.occasion)]);
@@ -132,15 +133,18 @@
     if (o.by) rows.push(['Required by', fmtDate(o.by, siteAr ? 'ar-AE' : 'en-GB')]);
     $('summary').innerHTML = rows.map(([k, x]) => `<div><dt>${T(k)}</dt><dd>${x ? `<bdi>${esc(x)}</bdi>` : `<i>${T('Not added yet')}</i>`}</dd></div>`).join('');
     const coming = G().launch === 'coming';
-    $('availLine').textContent = coming ? T('This collection is coming in 2027. Preview it now and we’ll tell you when it launches.') : G().launch === 'available' ? T('Available in the UAE.') : T('Launching soon in the UAE. We’ll confirm availability, delivery and payment on WhatsApp before you order.');
+    $('designerLede').textContent = T(coming ? 'Preview your gift and receive a notification when this collection launches.' : 'See it take shape, then send us the details on WhatsApp.');
+    document.querySelectorAll('[data-delivery-confirmed],[data-delivery-details]').forEach(el => { if (P.contains(el)) el.classList.toggle('off', coming); });
+    $('availLine').textContent = coming ? T('Preview your gift and receive a notification when this collection launches.') : G().launch === 'available' ? T('Available in the UAE.') : T('Launching soon in the UAE. We’ll confirm availability, delivery and payment on WhatsApp before you order.');
     $('ctaNote').hidden = coming; $('byWrap').hidden = coming;
   }
 
-  /* ---------- desktop: the preview column follows the page only as far as the screen allows, and never leaves its own column ---------- */
+  /* ---------- desktop: the preview column sits below the header and fits the screen, so its controls are always reachable ---------- */
   function place() {
-    const R = $('persRight'); if (mq.matches) { R.style.top = ''; return; }
-    const head = (document.querySelector('.mast') || {}).offsetHeight || 0, h = R.offsetHeight;
-    R.style.top = Math.min(head + 14, innerHeight - h - 14) + 'px';
+    const R = $('persRight'); if (mq.matches) { R.style.top = R.style.maxHeight = ''; R.classList.remove('flow'); return; }
+    const head = (document.querySelector('.mast') || {}).offsetHeight || 0, room = innerHeight - head - 24;
+    R.classList.toggle('flow', room < 470);            // very short window: let the column scroll with the page
+    R.style.top = head + 12 + 'px'; R.style.maxHeight = room < 470 ? '' : room + 'px';
   }
   addEventListener('resize', place);
 
@@ -200,8 +204,9 @@
   });
 
   /* ---------- enlarge / view preview ---------- */
-  function openBig() { $('bigView').showModal(); pictures($('bigShot'), $('bigCard')); track('preview_enlarge', { design: S.band }); }
-  document.querySelectorAll('[data-view-preview]').forEach(b => b.addEventListener('click', openBig));
+  function openBig(cardOnly) { $('bigView').classList.toggle('card-only', cardOnly === true); $('bigView').showModal(); pictures($('bigShot'), $('bigCard')); track('preview_enlarge', { design: S.band }); }
+  document.querySelectorAll('[data-view-preview]').forEach(b => b.addEventListener('click', () => openBig()));
+  document.querySelectorAll('[data-view-card]').forEach(b => b.addEventListener('click', () => openBig(true)));
   $('closeBig').addEventListener('click', () => $('bigView').close());
   $('bigView').addEventListener('click', e => { if (e.target === $('bigView')) $('bigView').close(); });
 
@@ -230,7 +235,6 @@
     P.querySelector('.bar i').style.width = (S.step / 3 * 100) + '%';
     P.querySelector('[data-back]').hidden = S.step === 1;
     P.querySelector('[data-next]').hidden = S.step === 3;
-    P.querySelector('.stepnav [data-view-preview]').hidden = S.step === 3;
   }
   P.addEventListener('click', e => {
     const b = e.target.closest('[data-go],[data-next],[data-back]'); if (!b) return;

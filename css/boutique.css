@@ -189,8 +189,11 @@ dialog.zoom{max-width:min(900px,96vw);text-align:end}dialog.zoom img{display:blo
  .pers .steps,.pers .stepnav{display:none}
  .pers-left{display:flex;flex-direction:column;gap:26px;min-width:0}
  .pers-right{position:sticky;top:130px;display:flex;flex-direction:column;gap:12px;min-width:0}
- .pers .shotwrap{width:min(100%,max(330px,calc((100vh - 560px)*1.53)));margin-inline:auto}
- .under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+ .pers .shotwrap{width:min(100%,max(290px,calc((100vh - 610px)*1.53)));margin-inline:auto;flex:none}
+ .pers-right>.under{flex:0 1 auto;min-height:70px;overflow:auto;overscroll-behavior:auto}
+ .pers-right>.sample-note,.pers-right>.buy{flex:none}
+ .pers-right.flow{position:static}.pers-right.flow>.under{overflow:visible}
+ .under{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
  .is-standard .under{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:840px){
@@ -297,8 +300,8 @@ dialog.zoom{max-width:min(900px,96vw);text-align:end}dialog.zoom img{display:blo
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.two .err{margin:8px 0 0}
 @media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
 .t3 .pic img{aspect-ratio:1/1.08;object-position:50% 42%}
-.film>img{max-height:660px;object-fit:cover}
-.film.portrait>img{max-height:none}
+.film-frame{position:relative;width:100%}.film-frame>img{display:block;max-height:660px;object-fit:cover}
+.film.portrait .film-frame>img{max-height:none}
 .film .film-line{padding-block:26px 30px}
 @media (min-width:841px){
  .pers .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -312,3 +315,36 @@ dialog.zoom{max-width:min(900px,96vw);text-align:end}dialog.zoom img{display:blo
 .buyrow{flex-wrap:nowrap}
 #updates .wrap{padding-block:clamp(44px,3.8vw,56px)}
 @media (max-width:560px){.buyrow{flex-direction:column;align-items:stretch}}
+
+/* refinements */
+.pers .by[hidden],.pers [data-delivery-confirmed].off,.pers [data-delivery-details].off{display:none}
+.pers .marble{padding:10px}
+.cardbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;font:inherit}
+.cardbtn .cardpv{display:block}
+.pvbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.pvbtns .enl,[dir=rtl] .pvbtns .enl{position:static;justify-content:center;background:#fff;border:1px solid #0C0C0D;color:#0C0C0D;min-width:0;padding:0 8px}
+.pvbtns .enl:hover{background:#0C0C0D;color:#fff}
+.is-standard .pvbtns{grid-template-columns:1fr}.is-standard .pvbtns [data-view-card]{display:none}
+dialog.big .marble .cardpv{max-width:760px}
+dialog.big.card-only .shot{display:none}
+dialog.big.card-only .marble{clear:both;padding:14px}
+/* set photographs: the whole box, drawer and both bottles in one 3:4 frame */
+.t3 .pic img{aspect-ratio:3/4;object-position:50% 50%}
+.coll .g-main img{aspect-ratio:3/4;object-fit:contain;background:#171310}
+@media (min-width:841px){.gal{width:min(100%,max(400px,calc((100vh - 250px)*.75)));justify-self:center}}
+/* laptop-height screens: box and card side by side, so both stay whole and in view while the form scrolls */
+@media (min-width:841px) and (max-height:900px){
+ .pers .pers-right{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 12px;align-content:start;overflow:auto}
+ .pers-right>.under,.pers-right .pvbtns{display:contents}
+ .pers-right>*,.pers-right .sample-note{grid-column:1/-1}
+ .pers .pers-right .shotwrap{grid-area:1/1;width:100%;align-self:stretch}
+ .pers .pers-right .shot{height:100%;aspect-ratio:810/530}
+ .pers .pers-right .marble{grid-area:1/2;padding:8px}
+ .pers .pers-right [data-view-preview]{grid-area:2/1}
+ .pers .pers-right [data-view-card]{grid-area:2/2}
+ .pers .pers-right .sum{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-content:start}
+ .pers .pers-right .buy{position:sticky;bottom:0;z-index:2;background:#F7F4EF;padding-top:6px}
+ .pers .pers-right.flow{overflow:visible}.pers .pers-right.flow .buy{position:static}
+ .pers.is-standard .pers-right .shotwrap{grid-column:1/-1;width:min(100%,400px);justify-self:center}
+ .pers.is-standard .pers-right [data-view-preview]{grid-column:1/-1}
+}

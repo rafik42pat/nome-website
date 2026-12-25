@@ -74,11 +74,12 @@
   }
   /* the WhatsApp draft: exactly what the customer entered, nothing invented, empty lines left out */
   function giftMessage(g) {
-    const L = [T('Hello NOMĒ,'), '', T('I would like to enquire about the following gift.'), ''], add = (k, v) => { if (v) L.push(`${k} – ${v}`); };
-    const std = g.presentation === 'standard';      // detail lines stay in English so the workshop can read them; customer words are untouched
-    add('Collection', g.setName); add('Price', `${C.currency} ${C.rrp}`); add('Presentation', std ? 'Standard' : 'Personalised');
-    add('Occasion', g.occasion); add('Band', g.designName); add('Band header', g.header); add('Recipient', g.name); add('Band line', g.message);
-    if (g.card || g.sign) add('Card language', g.cardLang === 'ar' ? 'Arabic' : 'English');
+    const L = [T('Hello NOMĒ,'), '', T('I would like to enquire about the following gift.'), ''], add = (k, v) => { if (v) L.push(`${T(k)} – ${v}`); };
+    const std = g.presentation === 'standard';
+    // labels and our own option names follow the site language; the customer's words are sent exactly as typed
+    add('Collection', T(g.setName)); add('Price', money); add('Presentation', T(std ? 'Standard' : 'Personalised'));
+    add('Occasion', g.occasion && T(g.occasion)); add('Band', T(g.designName)); add('Band header', g.header); add('Recipient', g.name); add('Band line', g.message);
+    if (g.card || g.sign) add('Card language', T(g.cardLang === 'ar' ? 'Arabic' : 'English'));
     add('Message', g.card); add('Signature', g.sign);
     if (g.by) add('Required by', window.nomeDate ? nomeDate(g.by) : g.by);
     L.push('', T('Please confirm availability, delivery and payment details.'));
